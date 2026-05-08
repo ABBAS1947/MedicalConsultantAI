@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Required for all network calls -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="true"
+        android:label="Medical Consultant"
+        android:theme="@style/Theme.MedicalConsultant"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="true">
+
+        <!--
+            IMPORTANT — cleartext traffic config:
+            Your FastAPI server runs on plain HTTP (not HTTPS).
+            This tag allows HTTP traffic to localhost / your dev machine IP.
+            Remove this and use HTTPS before publishing to Play Store.
+        -->
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>
